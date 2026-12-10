@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yessine Bouzidi Portfolio</title>
+<meta name="claude:search" content="Portfolio personnel en français d'un étudiant en licence d'informatique de gestion à Tunis. On y trouve le profil, deux projets (gestion de stock en C et vitrine web responsive), les compétences, le parcours et le contact. Page à une colonne avec thème clair et sombre.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: une colonne éditoriale. Le hero oppose deux fiches (code C / écriture comptable) pour montrer le double profil informatique + gestion. */
+:root{
+  --bg:#F2F5F9; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#52627A; --line:#D8E0EA;
+  --accent:#1F4FD8; --accent-ink:#FFFFFF; --accent-soft:#E4ECFD; --ledger:#0E7C66; --ledger-soft:#DDF3EC;
+  --code-bg:#0E1A2B; --code-ink:#D7E3F7; --code-key:#7FB0FF; --code-type:#7EE0C3; --code-dim:#7F90AB;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1220; --surface:#111C2F; --ink:#E7EEF9; --muted:#9FB0C8; --line:#22314A;
+    --accent:#7FA6FF; --accent-ink:#0A1220; --accent-soft:#17274A; --ledger:#5FD3B3; --ledger-soft:#0F2C29;
+    --code-bg:#070D18; --code-ink:#D7E3F7; --code-key:#7FB0FF; --code-type:#7EE0C3; --code-dim:#6F819D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1220; --surface:#111C2F; --ink:#E7EEF9; --muted:#9FB0C8; --line:#22314A;
+  --accent:#7FA6FF; --accent-ink:#0A1220; --accent-soft:#17274A; --ledger:#5FD3B3; --ledger-soft:#0F2C29;
+  --code-bg:#070D18; --code-ink:#D7E3F7; --code-key:#7FB0FF; --code-type:#7EE0C3; --code-dim:#6F819D;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+
+/* barre de navigation */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.01em;text-decoration:none;color:var(--ink)}
+.links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.links a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:6px 10px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--accent-soft)}
+.theme{font:inherit;font-size:.85rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+@media (max-width:640px){.links a.opt{display:none}}
+
+/* hero */
+.hero{padding-block:56px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-block:36px 24px}}
+.kicker{font-family:var(--font-mono);font-size:.82rem;color:var(--ledger);letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.lead{margin-top:18px;font-size:1.1rem;color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{font:inherit;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--muted);font-size:.9rem}
+.meta b{color:var(--ink);font-weight:600}
+
+.pair{display:grid;gap:14px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0;overflow:hidden}
+.card .cap{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.code{background:var(--code-bg);border-color:var(--code-bg)}
+.code .cap{border-color:#ffffff1f;color:var(--code-dim)}
+.code pre{margin:0;padding:14px;overflow-x:auto;font-family:var(--font-mono);font-size:.82rem;line-height:1.7;color:var(--code-ink)}
+.k{color:var(--code-key)} .t{color:var(--code-type)} .d{color:var(--code-dim)}
+.ledger .cap{color:var(--ledger)}
+.ledger table{width:100%;border-collapse:collapse;font-size:.88rem}
+.ledger th,.ledger td{padding:8px 14px;text-align:left}
+.ledger th{font-weight:600;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+.ledger td{border-bottom:1px dashed var(--line)}
+.ledger td.n,.ledger th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--font-mono)}
+.ledger tr:last-child td{border-bottom:0}
+.ledger .tot td{background:var(--ledger-soft);font-weight:600}
+.note{font-size:.76rem;color:var(--muted);padding:0 4px}
+
+/* sections */
+section{padding-block:44px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:.95rem}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+@media (max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:24px}}
+.about p+p{margin-top:14px}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact small{display:block;font-family:var(--font-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fact strong{font-family:var(--font-display);font-weight:600;font-size:1.02rem}
+
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.projects{grid-template-columns:minmax(0,1fr)}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.proj .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+.proj h3{font-size:1.3rem}
+.proj .ctx{color:var(--muted);font-size:.9rem}
+.proj ul{margin:0;padding-left:1.1rem;display:grid;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.chip{font-family:var(--font-mono);font-size:.76rem;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.chip.g{background:var(--ledger-soft);color:var(--ledger)}
+
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.skill h3{font-size:1.02rem;margin-bottom:12px}
+.skill .chips{margin-top:0}
+.skill p{margin-top:12px;color:var(--muted);font-size:.88rem}
+
+.path{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.path li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding-block:18px;border-bottom:1px solid var(--line)}
+.path li:last-child{border-bottom:0}
+@media (max-width:640px){.path li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.when{font-family:var(--font-mono);font-size:.84rem;color:var(--accent);padding-top:3px}
+.path h3{font-size:1.1rem;margin-bottom:2px}
+.path .where{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.path .mods{display:grid;gap:6px;font-size:.92rem}
+
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.two .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.two h3{font-size:1.02rem;margin-bottom:10px}
+.two ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.93rem}
+.two li span{color:var(--muted)}
+
+.contact{background:var(--ink);color:var(--bg);border-radius:18px;padding:34px;display:grid;gap:14px;border:0}
+.contact h2{font-size:clamp(1.6rem,3.6vw,2.2rem);color:var(--bg)}
+.contact p{color:color-mix(in srgb,var(--bg) 78%,transparent);max-width:56ch}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.mail code{font-family:var(--font-mono);font-size:1rem;background:color-mix(in srgb,var(--bg) 12%,transparent);padding:9px 14px;border-radius:10px;user-select:all;word-break:break-all}
+.contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.contact .btn.alt{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 50%,transparent)}
+.status{min-height:1.4em;font-size:.88rem}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Y. Bouzidi</a>
+    <nav class="links" aria-label="Navigation principale">
+      <a class="opt" href="#profil">Profil</a>
+      <a href="#projets">Projets</a>
+      <a class="opt" href="#competences">Compétences</a>
+      <a class="opt" href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Changer de thème">Thème</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <p class="kicker">Licence Informatique de Gestion · Tunis</p>
+      <h1>Yessine <span>Bouzidi</span></h1>
+      <p class="lead">Étudiant à l'Université de Tunis. Je relie la logique d'un programme à celle d'une entreprise : je sais écrire une structure de données en C et lire une écriture comptable.</p>
+      <div class="cta">
+        <a class="btn" href="#projets">Voir mes projets</a>
+        <a class="btn alt" href="#contact">Me contacter</a>
+      </div>
+      <div class="meta">
+        <span><b>Langues</b> arabe, français, anglais</span>
+        <span><b>Disponible</b> pour stages et projets</span>
+      </div>
+    </div>
+
+    <div class="pair" aria-label="Illustration du double profil informatique et gestion">
+      <div class="card code">
+        <div class="cap"><span>Côté informatique</span><span>produit.h</span></div>
+<pre><code><span class="k">typedef struct</span> <span class="t">Produit</span> {
+    <span class="k">int</span>   id;
+    <span class="k">char</span>  nom[<span class="t">40</span>];
+    <span class="k">int</span>   stock;
+    <span class="k">float</span> prix;
+    <span class="k">struct</span> <span class="t">Produit</span> *suivant;
+} <span class="t">Produit</span>;</code></pre>
+      </div>
+      <div class="card ledger">
+        <div class="cap"><span>Côté gestion</span><span>Journal</span></div>
+        <table>
+          <thead><tr><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead>
+          <tbody>
+            <tr><td>Achats de marchandises</td><td class="n">600</td><td class="n"></td></tr>
+            <tr><td>Fournisseurs</td><td class="n"></td><td class="n">600</td></tr>
+            <tr class="tot"><td>Total</td><td class="n">600</td><td class="n">600</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Illustration : une structure de produit en liste chaînée et une écriture comptable équilibrée.</p>
+    </div>
+  </div>
+
+  <section id="profil">
+    <div class="sec-head"><h2>Profil</h2></div>
+    <div class="about">
+      <div>
+        <p>Étudiant motivé et rigoureux en Licence Informatique de Gestion, j'ai suivi un baccalauréat en Économie et Gestion au Lycée Sadiki avant de rejoindre l'Université de Tunis.</p>
+        <p>La transformation numérique des entreprises me passionne. Ma base analytique en gestion financière se combine avec mes compétences en algorithmique, en programmation web et en bases de données, que je développe chaque semestre.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><small>Formation actuelle</small><strong>Licence Informatique de Gestion</strong></div>
+        <div class="fact"><small>Établissement</small><strong>Université de Tunis</strong></div>
+        <div class="fact"><small>Veille</small><strong>Systèmes d'information, E-Business, Cloud</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="sec-head"><h2>Projets</h2><p>Deux projets académiques réalisés en 2025.</p></div>
+    <div class="projects">
+      <article class="proj">
+        <div class="top"><span>Algorithmique et structures de données</span><span>2025</span></div>
+        <h3>Application de gestion de stock et de ventes</h3>
+        <ul>
+          <li>Programme console en C pour gérer dynamiquement les produits et les commandes.</li>
+          <li>Structures de données avancées : listes chaînées, allocations dynamiques et gestion de fichiers.</li>
+        </ul>
+        <div class="chips"><span class="chip">Langage C</span><span class="chip">Listes chaînées</span><span class="chip">Allocation dynamique</span><span class="chip">Fichiers</span><span class="chip g">Stock et ventes</span></div>
+      </article>
+      <article class="proj">
+        <div class="top"><span>Atelier Web et technologies numériques</span><span>2025</span></div>
+        <h3>Vitrine web responsive</h3>
+        <ul>
+          <li>Site multi-pages qui respecte les normes d'accessibilité et la sémantique HTML5 et CSS3.</li>
+          <li>Ergonomie soignée et mise en page adaptative pour mobile et ordinateur.</li>
+        </ul>
+        <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Responsive</span><span class="chip">Accessibilité</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="sec-head"><h2>Compétences</h2></div>
+    <div class="skills">
+      <div class="skill">
+        <h3>Développement et web</h3>
+        <div class="chips"><span class="chip">Langage C</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Algorithmique avancée</span><span class="chip">Logique de programmation</span></div>
+      </div>
+      <div class="skill">
+        <h3>Systèmes et outils</h3>
+        <div class="chips"><span class="chip">Architecture matérielle</span><span class="chip">Linux</span><span class="chip">Windows</span><span class="chip">Git et GitHub</span></div>
+        <p>Git et GitHub : notions, que je continue d'approfondir.</p>
+      </div>
+      <div class="skill">
+        <h3>Gestion et finance</h3>
+        <div class="chips"><span class="chip g">Comptabilité générale</span><span class="chip g">Organisation des entreprises</span><span class="chip g">Analyse de données de gestion</span></div>
+      </div>
+      <div class="skill">
+        <h3>Langues</h3>
+        <div class="chips"><span class="chip">Arabe : langue maternelle</span><span class="chip">Français : courant</span><span class="chip">Anglais : intermédiaire, technique</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <div class="sec-head"><h2>Parcours</h2></div>
+    <ol class="path">
+      <li>
+        <div class="when">2024 – Présent</div>
+        <div>
+          <h3>Licence en Informatique de Gestion (Business Computing)</h3>
+          <p class="where">Université de Tunis, Tunisie</p>
+          <div class="mods">
+            <p><b>Informatique :</b> algorithmique et structures de données (C), développement web (HTML5/CSS3), architecture des ordinateurs, systèmes d'exploitation.</p>
+            <p><b>Gestion :</b> principes de gestion, comptabilité générale, mathématiques financières, droit des affaires.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="when">Juin 2024</div>
+        <div>
+          <h3>Baccalauréat en Économie et Gestion</h3>
+          <p class="where">Lycée Sadiki, Tunis</p>
+          <div class="mods"><p>Formation axée sur l'analyse économique, la gestion d'entreprise, la comptabilité et les méthodes quantitatives.</p></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="interets">
+    <div class="sec-head"><h2>Activités et intérêts</h2></div>
+    <div class="two">
+      <div class="box"><h3>Vie associative</h3><ul><li>Participation aux activités et aux clubs scientifiques universitaires à Tunis.</li></ul></div>
+      <div class="box"><h3>Veille technologique</h3><ul><li>Suivi des évolutions des systèmes d'information, du E-Business et du Cloud computing.</li></ul></div>
+      <div class="box"><h3>Loisirs</h3><ul><li>Sports d'équipe</li><li>Lecture économique et géopolitique</li></ul></div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:0;padding-block:20px 8px">
+    <div class="contact card">
+      <h2>Travaillons ensemble</h2>
+      <p>Je cherche un stage ou un premier projet où l'informatique et la gestion se rejoignent. Écris-moi, je réponds volontiers.</p>
+      <div class="mail">
+        <code id="addr">yessineebouzidi@gmail.com</code>
+        <button class="btn" id="copy" type="button">Copier l'adresse</button>
+        <a class="btn alt" href="mailto:yessineebouzidi@gmail.com">Ouvrir ma messagerie</a>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer><span>Yessine Bouzidi · Tunis, Tunisie</span><span>Licence Informatique de Gestion, Université de Tunis</span></footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function stored(){try{return localStorage.getItem('theme')}catch(e){return null}}
+  function save(v){try{localStorage.setItem('theme',v)}catch(e){}}
+  var t=stored(); if(t==='dark'||t==='light') root.setAttribute('data-theme',t);
+  function isDark(){var a=root.getAttribute('data-theme'); if(a) return a==='dark'; return window.matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){btn.textContent=isDark()?'Mode clair':'Mode sombre'}
+  label();
+  btn.addEventListener('click',function(){var n=isDark()?'light':'dark'; root.setAttribute('data-theme',n); save(n); label()});
+
+  var copy=document.getElementById('copy'), status=document.getElementById('status'), addr=document.getElementById('addr');
+  function done(m){status.textContent=m; setTimeout(function(){status.textContent=''},3000)}
+  function fallback(){var r=document.createRange(); r.selectNodeContents(addr); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); done("Adresse sélectionnée : copie-la avec Ctrl+C ou Cmd+C.")}
+  copy.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr.textContent.trim()).then(function(){done('Adresse copiée.')},fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
